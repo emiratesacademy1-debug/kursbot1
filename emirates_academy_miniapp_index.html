@@ -3,61 +3,336 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Emirates Academy — Kurslar</title>
+  <title>Emirates Academy — Masterclass</title>
+  <meta name="description" content="Emirates Academy: Offline/Online/Pro kurslar. Ro‘yxatdan o‘tish, Order ID, Click invoice (operator tasdiqi)." />
+
+  <!-- OPTIONAL: Meta Pixel / Google Tag (paste your scripts here) -->
+  <!-- <script>...</script> -->
+
   <style>
-    :root { --bg:#0b0f14; --card:#121824; --txt:#e8eef7; --muted:#9fb0c7; --line:#243042; }
+    :root{
+      --bg:#070A12;
+      --card:rgba(15, 22, 36, .86);
+      --line:rgba(80, 104, 150, .28);
+      --txt:#EAF1FF;
+      --muted:#9FB0C7;
+
+      /* Emirates vibe (change if you want) */
+      --accent:#7C5CFF;   /* purple */
+      --accent2:#19D3C5;  /* turquoise */
+      --gold:#F5C24A;
+      --shadow:0 12px 40px rgba(0,0,0,.35);
+    }
+
     *{box-sizing:border-box}
-    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--txt)}
-    .wrap{max-width:980px;margin:0 auto;padding:18px}
-    .top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-    .brand{font-weight:700;letter-spacing:.2px}
-    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-    .tab{border:1px solid var(--line);background:transparent;color:var(--txt);padding:10px 12px;border-radius:12px;cursor:pointer}
-    .tab.active{background:var(--card)}
-    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
-    @media (max-width:880px){.grid{grid-template-columns:1fr}}
-    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-    .h{font-size:18px;font-weight:700;margin:0 0 8px}
-    .p{margin:6px 0;color:var(--muted);line-height:1.35}
-    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-    @media (max-width:520px){.row{grid-template-columns:1fr}}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--txt);
+      background:
+        radial-gradient(1100px 700px at 20% 0%, rgba(124,92,255,.20), transparent 55%),
+        radial-gradient(900px 600px at 95% 10%, rgba(25,211,197,.18), transparent 55%),
+        radial-gradient(800px 600px at 55% 110%, rgba(245,194,74,.10), transparent 55%),
+        var(--bg);
+    }
+
+    a{color:inherit}
+    .wrap{max-width:1120px;margin:0 auto;padding:22px}
+    .top{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:10px 2px;
+    }
+    .brand{font-weight:900;letter-spacing:.2px}
+    .pill{
+      font-size:12px;color:var(--muted);
+      border:1px solid var(--line);
+      background:rgba(10,14,24,.55);
+      padding:8px 12px;border-radius:999px;
+    }
+
+    .hero{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    @media (max-width:980px){.hero{grid-template-columns:1fr}}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    h1{margin:0 0 10px;font-size:40px;line-height:1.08}
+    @media (max-width:520px){h1{font-size:32px}}
+    .sub{margin:0;color:var(--muted);line-height:1.5}
+
+    .ctaRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      border:1px solid var(--line);
+      background:rgba(10,14,24,.65);
+      color:var(--txt);
+      padding:11px 14px;border-radius:14px;
+      cursor:pointer;text-decoration:none;
+      transition:.15s ease;
+      user-select:none;
+    }
+    .btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+    .btn.primary{
+      border-color:rgba(124,92,255,.5);
+      background:linear-gradient(135deg, rgba(124,92,255,.28), rgba(25,211,197,.16));
+    }
+    .btn.gold{
+      border-color:rgba(245,194,74,.55);
+      background:linear-gradient(135deg, rgba(245,194,74,.25), rgba(124,92,255,.10));
+    }
+
+    .kpis{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+    }
+    @media (max-width:760px){.kpis{grid-template-columns:1fr}}
+    .kpi{
+      padding:12px;border-radius:16px;
+      border:1px dashed rgba(80,104,150,.35);
+      background:rgba(7,10,18,.35);
+    }
+    .kpi b{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+    .kpi span{font-weight:800}
+
+    .sep{
+      height:1px;margin:14px 0;
+      background:linear-gradient(90deg, transparent, rgba(80,104,150,.5), transparent);
+    }
+
+    .grid3{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:12px;
+    }
+    @media (max-width:980px){.grid3{grid-template-columns:1fr}}
+    .mini{
+      padding:12px;border-radius:18px;
+      border:1px solid var(--line);
+      background:rgba(10,14,24,.40);
+    }
+    .mini h3{margin:0 0 6px;font-size:16px}
+    .mini p{margin:0;color:var(--muted);line-height:1.45;font-size:13px}
+
+    .courses{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+    }
+    @media (max-width:980px){.courses{grid-template-columns:1fr}}
+    .course{
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:14px;
+      background:rgba(10,14,24,.40);
+      transition:.15s ease;
+      cursor:pointer;
+    }
+    .course:hover{transform:translateY(-1px);filter:brightness(1.04)}
+    .course.active{
+      outline:2px solid rgba(124,92,255,.55);
+      background:rgba(124,92,255,.12);
+    }
+    .course .tag{
+      display:inline-block;
+      font-size:11px;
+      color:rgba(234,241,255,.92);
+      border:1px solid rgba(80,104,150,.35);
+      background:rgba(7,10,18,.35);
+      padding:6px 10px;border-radius:999px;
+      margin-bottom:10px;
+    }
+    .course h3{margin:0 0 6px;font-size:18px}
+    .course .meta{color:var(--muted);font-size:13px;line-height:1.45}
+    .course .price{
+      margin-top:10px;
+      font-weight:900;
+      font-size:18px;
+      letter-spacing:.2px;
+    }
+    .course .price small{font-weight:700;color:var(--muted);font-size:12px}
+
+    .formTitle{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .formTitle .hint{color:var(--muted);font-size:12px}
     label{display:block;font-size:12px;color:var(--muted);margin:2px 0 6px}
-    input{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0e1420;color:var(--txt);outline:none}
-    .btn{display:inline-block;margin-top:10px;border:1px solid var(--line);background:#0e1420;color:var(--txt);padding:10px 12px;border-radius:12px;cursor:pointer}
-    .btn.primary{background:#1a2637}
-    .note{font-size:12px;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+    input,select{
+      width:100%;
+      padding:11px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(7,10,18,.55);
+      color:var(--txt);
+      outline:none;
+    }
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+    @media (max-width:620px){.row{grid-template-columns:1fr}}
+
+    .seatBox{
+      margin-top:10px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:rgba(7,10,18,.35);
+      padding:12px;
+      display:none;
+    }
+    .seatTabs{display:flex;gap:8px;flex-wrap:wrap}
+    .seatTab{
+      border:1px solid var(--line);
+      background:rgba(10,14,24,.55);
+      color:var(--txt);
+      padding:8px 10px;border-radius:12px;
+      cursor:pointer;
+      font-size:12px;
+    }
+    .seatTab.active{outline:2px solid rgba(25,211,197,.55)}
+    .seatInfo{margin-top:8px;color:var(--muted);font-size:12px;line-height:1.4}
+    .seats{margin-top:10px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+    .seat{
+      text-align:center;
+      padding:10px 0;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:rgba(10,14,24,.55);
+      cursor:pointer;
+      font-size:13px;
+      user-select:none;
+    }
+    .seat.selected{outline:2px solid rgba(245,194,74,.65)}
+    .seatNote{margin-top:10px;color:var(--muted);font-size:12px}
+
+    .ok{
+      display:none;margin-top:10px;
+      border:1px solid rgba(124,92,255,.55);
+      background:rgba(10,14,24,.55);
+      padding:10px 12px;border-radius:14px;
+      white-space:pre-wrap;
+    }
+
+    .section{margin-top:14px}
+    .section h2{margin:0 0 8px;font-size:18px}
+    .section p, .section li{color:var(--muted);line-height:1.55}
+    ul{margin:0;padding-left:18px}
+
+    .faq{margin-top:10px}
+    .faqItem{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:12px;
+      background:rgba(10,14,24,.35);
+      margin-top:10px;
+    }
+    .faqQ{font-weight:800}
+    .faqA{margin-top:6px;color:var(--muted);line-height:1.5}
+
+    .footer{
+      margin:18px 0 0;
+      color:var(--muted);
+      font-size:12px;
+      padding:10px 2px;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    }
     .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
-    .ok{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0e1420;white-space:pre-wrap}
-    .small{font-size:12px;color:var(--muted)}
-    .zoneTabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-    .zone{border:1px solid var(--line);background:#0e1420;color:var(--txt);padding:8px 10px;border-radius:12px;cursor:pointer;font-size:13px}
-    .zone.active{outline:2px solid #6aa8ff}
-    .seats{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
-    .seat{padding:10px 0;border-radius:12px;border:1px solid var(--line);text-align:center;cursor:pointer;background:#0e1420;font-size:13px}
-    .seat.selected{outline:2px solid #6aa8ff}
-    .legend{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px}
-    .legend div{font-size:12px;color:var(--muted)}
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top">
-      <div class="brand">Emirates Academy — Kurslar katalogi</div>
-      <div class="small">To‘lov: Click invoice + operator tasdiqi</div>
+      <div class="brand">Emirates Academy</div>
+      <div class="pill">Kurslar: Offline / Premium Online / Pro Online</div>
     </div>
 
-    <div class="tabs">
-      <button class="tab active" data-kind="offline">✅ Invertor Yo'li (offline)</button>
-      <button class="tab" data-kind="premium">💻 Premium online kurs</button>
-      <button class="tab" data-kind="pro">🏆 Pro online kurs</button>
-    </div>
-
-    <div class="grid">
+    <div class="hero">
+      <!-- LEFT: HERO -->
       <div class="card">
-        <h2 class="h" id="title">Invertor Yo'li (offline)</h2>
-        <p class="p" id="desc">
-          Darslar ofisda. Joy tanlash mavjud (to‘lov tasdiqlangach joy yakuniy band qilinadi).
+        <h1>Trading & Investitsiya kurslari — premium format</h1>
+        <p class="sub">
+          Kurs turini tanlang, ma’lumotlarni kiriting, <b>Order ID</b> oling.
+          Operator sizga <b>Click invoice</b> yuboradi va to‘lov tasdiqlangach kursga kirish beriladi.
         </p>
+
+        <div class="kpis">
+          <div class="kpi"><b>Jarayon</b><span>Tanlash → Order ID → Click invoice</span></div>
+          <div class="kpi"><b>Support</b><span>@emirates_academy</span></div>
+          <div class="kpi"><b>Offline</b><span>Joy tanlash mavjud</span></div>
+        </div>
+
+        <div class="ctaRow">
+          <a class="btn primary" href="#form">Ro‘yxatdan o‘tish</a>
+          <a class="btn gold" id="tgSupport" href="#">Supportga yozish</a>
+        </div>
+
+        <div class="sep"></div>
+
+        <div class="grid3">
+          <div class="mini">
+            <h3>Natija</h3>
+            <p>Strukturali o‘qish, amaliy nazorat, aniq yo‘nalish.</p>
+          </div>
+          <div class="mini">
+            <h3>Sistema</h3>
+            <p>Order ID, to‘lov nazorati, offline joy band qilish.</p>
+          </div>
+          <div class="mini">
+            <h3>Premium UX</h3>
+            <p>Minimal dizayn, tez ro‘yxatdan o‘tish, yuqori konversiya.</p>
+          </div>
+        </div>
+
+        <div class="section" style="margin-top:14px">
+          <h2>Dastur (qisqa)</h2>
+          <ul>
+            <li>Asosiy bozor tushunchalari: valyuta/aksiya/strategiya</li>
+            <li>Risk management: kapitalni himoya qilish</li>
+            <li>Amaliy savdo: real misollar, intizom</li>
+            <li>Pro yo‘nalish: chuqur strategiyalar va nazorat</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- RIGHT: FORM -->
+      <div class="card" id="form">
+        <div class="formTitle">
+          <div style="font-weight:900">Ro‘yxatdan o‘tish</div>
+          <div class="hint">Click invoice + operator tasdiqi</div>
+        </div>
+
+        <div class="courses" id="courseCards">
+          <div class="course active" data-course="Invertor Yo'li offline">
+            <div class="tag">Offline</div>
+            <h3>Invertor Yo‘li</h3>
+            <div class="meta">Ofisda dars. Joy tanlash + band qilish.</div>
+            <div class="price">Narx: <small>(o‘zingiz qo‘ying)</small></div>
+          </div>
+
+          <div class="course" data-course="Premium online kurs">
+            <div class="tag">Online</div>
+            <h3>Premium online</h3>
+            <div class="meta">Video darslik + yo‘riqnoma + support.</div>
+            <div class="price">Narx: <small>(o‘zingiz qo‘ying)</small></div>
+          </div>
+
+          <div class="course" data-course="Pro online kurs">
+            <div class="tag">Pro</div>
+            <h3>Pro online</h3>
+            <div class="meta">Pro traderlar uchun chuqur kurs + nazorat.</div>
+            <div class="price">Narx: <small>(o‘zingiz qo‘ying)</small></div>
+          </div>
+        </div>
 
         <div class="row">
           <div>
@@ -70,174 +345,262 @@
           </div>
         </div>
 
-        <div id="seatSection">
-          <div class="zoneTabs">
-            <button class="zone active" data-zone="RIGHT">O‘ng blok (PC)</button>
-            <button class="zone" data-zone="MIDDLE">O‘rta blok (PC)</button>
-            <button class="zone" data-zone="LEFT">Chap blok (PC yo‘q)</button>
+        <div class="row">
+          <div>
+            <label>Kurs turi</label>
+            <select id="course">
+              <option>Invertor Yo'li offline</option>
+              <option>Premium online kurs</option>
+              <option>Pro online kurs</option>
+            </select>
           </div>
-
-          <div class="legend">
-            <div>• Qatorlar: 1 → 3 (oldindan orqaga).</div>
-            <div>• Seat format: R1-1 (O‘ng, 1-qator, 1-joy), M2-3, L3-2 va hokazo.</div>
-            <div>• Eslatma: hozircha bandni operator nazorat qiladi; to‘lov tasdiqlangach joy 100% band qilinadi.</div>
+          <div>
+            <label>Maqsad</label>
+            <select id="goal">
+              <option value="o‘qish">O‘qishni boshlash</option>
+              <option value="natija">Natija olish</option>
+              <option value="pro">Pro darajaga chiqish</option>
+            </select>
           </div>
+        </div>
 
+        <!-- OFFLINE seat select -->
+        <div class="seatBox" id="seatBox">
+          <div class="seatTabs">
+            <button class="seatTab active" data-zone="RIGHT">O‘ng (PC)</button>
+            <button class="seatTab" data-zone="MIDDLE">O‘rta (PC)</button>
+            <button class="seatTab" data-zone="LEFT">Chap (PC yo‘q)</button>
+          </div>
+          <div class="seatInfo" id="seatInfo">
+            Qatorlar: 1→3 (oldindan orqaga). Joylar: R1-1…R3-3.
+          </div>
           <div class="seats" id="seats"></div>
+          <div class="seatNote">
+            Eslatma: joy yakuniy band bo‘lishi uchun to‘lov tasdiqlanishi kerak.
+          </div>
         </div>
 
-        <button class="btn primary" id="makeOrder">Buyurtma yaratish</button>
-        <div class="ok" id="result" style="display:none"></div>
-
-        <div class="note">
-          Agar keyin “real-time band” (A joy band bo‘lsa boshqalarga ko‘rinmasin) kerak bo‘lsa, alohida backend/baza qo‘shamiz.
-        </div>
-      </div>
-
-      <div class="card">
-        <h2 class="h">To‘lov tartibi (Click)</h2>
-        <p class="p">
-          1) Buyurtma yaratgach <span class="mono">Order ID</span> chiqadi.<br/>
-          2) Operator sizga Click invoice yuboradi.<br/>
-          3) To‘lov qiling va chek screenshot + Order ID ni supportga yuboring.<br/>
-          4) Operator tasdiqlaydi va sizga kirish/jadvalni yuboradi.
-        </p>
-
-        <div class="note">
-          <div><b>Support:</b> <span class="mono">@emirates_academy</span></div>
-          <div class="small">To‘lov bo‘yicha yozsangiz, Order ID ni albatta yuboring.</div>
+        <div class="ctaRow">
+          <button class="btn primary" id="makeOrder">Buyurtma yaratish</button>
+          <button class="btn" id="copyOrder" disabled>Order ID nusxa</button>
         </div>
 
-        <div class="note">
-          <b>Shartnoma:</b>
-          <div class="small">Sizdagi amaldagi shartnoma asosida ishlaymiz (botda “Qabul qilaman” bosqichini ham keyingi iteratsiyada qo‘shamiz).</div>
+        <div class="ok" id="result"></div>
+
+        <div class="sep"></div>
+
+        <div class="section">
+          <h2>To‘lov tartibi</h2>
+          <ul>
+            <li>Buyurtma yaratiladi → <b>Order ID</b> chiqadi</li>
+            <li>Operator <b>Click invoice</b> yuboradi</li>
+            <li>To‘lovdan so‘ng chek + Order ID supportga yuboriladi</li>
+            <li>Tasdiqlangach kursga kirish/yo‘riqnoma beriladi</li>
+          </ul>
+          <p style="margin-top:8px">Support: <b class="mono">@emirates_academy</b></p>
         </div>
       </div>
     </div>
+
+    <!-- FAQ -->
+    <div class="card faq" style="margin-top:14px">
+      <h2 style="margin:0 0 6px">FAQ</h2>
+
+      <div class="faqItem">
+        <div class="faqQ">To‘lov avtomatikmi?</div>
+        <div class="faqA">Hozircha Click invoice operator orqali yuboriladi va qo‘lda tasdiqlanadi (tezkor).</div>
+      </div>
+
+      <div class="faqItem">
+        <div class="faqQ">Offline joy tanlash qanday ishlaydi?</div>
+        <div class="faqA">Siz joy tanlaysiz, to‘lov tasdiqlangach operator joyni yakuniy band qiladi.</div>
+      </div>
+
+      <div class="faqItem">
+        <div class="faqQ">Online kursda kirish qanday beriladi?</div>
+        <div class="faqA">To‘lov tasdiqlangach yo‘riqnoma va kirish ma’lumotlari (yoki guruh linki) yuboriladi.</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>© Emirates Academy</div>
+      <div class="mono">/landing v1 (static)</div>
+    </div>
   </div>
 
-<script>
-  const SUPPORT = "@emirates_academy";
+  <script>
+    // ===== Config =====
+    const SUPPORT_USER = "emirates_academy";
 
-  // Seat map (siz aytgan xonaga mos):
-  // Right: 3 rows x 3 seats = 9  => R1-1..R3-3
-  // Middle: 3 rows x 3 seats = 9 => M1-1..M3-3
-  // Left: 3 rows x 2 seats = 6   => L1-1..L3-2
-  const SEATS = {
-    RIGHT:  buildSeats("R", 3, 3),
-    MIDDLE: buildSeats("M", 3, 3),
-    LEFT:   buildSeats("L", 3, 2),
-  };
+    // Seat map (siz aytgan layout bo‘yicha)
+    const SEATS = {
+      RIGHT:  buildSeats("R", 3, 3),  // O‘ng: 3x3
+      MIDDLE: buildSeats("M", 3, 3),  // O‘rta: 3x3
+      LEFT:   buildSeats("L", 3, 2),  // Chap: 3x2 (PC yo‘q)
+    };
 
-  function buildSeats(prefix, rows, seatsPerRow){
-    const out = [];
-    for(let r=1;r<=rows;r++){
-      for(let s=1;s<=seatsPerRow;s++){
-        out.push(`${prefix}${r}-${s}`);
+    function buildSeats(prefix, rows, perRow){
+      const out = [];
+      for(let r=1;r<=rows;r++){
+        for(let s=1;s<=perRow;s++){
+          out.push(`${prefix}${r}-${s}`);
+        }
+      }
+      return out;
+    }
+
+    // ===== State =====
+    let selectedCourse = "Invertor Yo'li offline";
+    let selectedZone = "RIGHT";
+    let selectedSeat = null;
+    let lastOrderId = "";
+
+    // ===== Elements =====
+    const courseCards = document.getElementById("courseCards");
+    const courseSelect = document.getElementById("course");
+    const seatBox = document.getElementById("seatBox");
+    const seatTabs = document.querySelectorAll(".seatTab");
+    const seatsEl = document.getElementById("seats");
+    const seatInfo = document.getElementById("seatInfo");
+    const resultEl = document.getElementById("result");
+    const copyBtn = document.getElementById("copyOrder");
+
+    function isOffline(course){ return course.toLowerCase().includes("offline"); }
+
+    function setCourse(course){
+      selectedCourse = course;
+      courseSelect.value = course;
+
+      // card active
+      document.querySelectorAll(".course").forEach(c => {
+        c.classList.toggle("active", c.dataset.course === course);
+      });
+
+      // seats only for offline
+      if(isOffline(course)){
+        seatBox.style.display = "block";
+        renderSeats();
+      } else {
+        seatBox.style.display = "none";
+        selectedSeat = null;
       }
     }
-    return out;
-  }
 
-  let kind = "offline";
-  let zone = "RIGHT";
-  let selectedSeat = null;
-
-  const elTabs = document.querySelectorAll(".tab");
-  const elZones = document.querySelectorAll(".zone");
-  const elTitle = document.getElementById("title");
-  const elDesc  = document.getElementById("desc");
-  const seatSection = document.getElementById("seatSection");
-  const seatsEl = document.getElementById("seats");
-  const resultEl = document.getElementById("result");
-
-  function renderSeats(){
-    seatsEl.innerHTML = "";
-    const list = SEATS[zone] || [];
-    list.forEach(id => {
-      const b = document.createElement("div");
-      b.className = "seat" + (selectedSeat === id ? " selected" : "");
-      b.textContent = id;
-      b.onclick = () => {
-        if (kind !== "offline") return;
-        selectedSeat = id;
-        renderSeats();
-      };
-      seatsEl.appendChild(b);
-    });
-  }
-
-  function setKind(k){
-    kind = k;
-    elTabs.forEach(t => t.classList.toggle("active", t.dataset.kind === k));
-
-    if (k === "offline") {
-      elTitle.textContent = "Invertor Yo'li (offline)";
-      elDesc.textContent = "Darslar ofisda. Joy tanlash mavjud (to‘lov tasdiqlangach joy yakuniy band qilinadi).";
-      seatSection.style.display = "";
-    } else if (k === "premium") {
-      elTitle.textContent = "Premium online kurs";
-      elDesc.textContent = "Online format. To‘lov tasdiqlangach kirish ma’lumotlari / yo‘riqnoma beriladi.";
-      seatSection.style.display = "none";
-      selectedSeat = null;
-    } else {
-      elTitle.textContent = "Pro online kurs";
-      elDesc.textContent = "Pro traderlar uchun chuqurlashtirilgan online kurs. To‘lov tasdiqlangach alohida onboarding beriladi.";
-      seatSection.style.display = "none";
-      selectedSeat = null;
+    function setZone(zone){
+      selectedZone = zone;
+      seatTabs.forEach(t => t.classList.toggle("active", t.dataset.zone === zone));
+      seatInfo.textContent =
+        zone === "LEFT"
+          ? "Chap blok: L1-1…L3-2 (PC yo‘q qo‘shimcha joy)."
+          : (zone === "RIGHT"
+              ? "O‘ng blok: R1-1…R3-3 (PC bor)."
+              : "O‘rta blok: M1-1…M3-3 (PC bor).");
+      renderSeats();
     }
-    renderSeats();
-  }
 
-  function setZone(z){
-    zone = z;
-    elZones.forEach(b => b.classList.toggle("active", b.dataset.zone === z));
-    renderSeats();
-  }
+    function renderSeats(){
+      seatsEl.innerHTML = "";
+      const list = SEATS[selectedZone] || [];
+      list.forEach(id => {
+        const d = document.createElement("div");
+        d.className = "seat" + (selectedSeat === id ? " selected" : "");
+        d.textContent = id;
+        d.onclick = () => { selectedSeat = id; renderSeats(); };
+        seatsEl.appendChild(d);
+      });
+    }
 
-  function genOrderId(){
-    const ts = Date.now().toString(36).toUpperCase();
-    const rnd = Math.random().toString(36).slice(2,6).toUpperCase();
-    const code = kind === "offline" ? "OFF" : (kind === "premium" ? "PRM" : "PRO");
-    return `EA-${code}-${ts}-${rnd}`;
-  }
+    function genOrderId(course){
+      const ts = Date.now().toString(36).toUpperCase();
+      const rnd = Math.random().toString(36).slice(2,6).toUpperCase();
+      const code = course.includes("offline") ? "OFF" : (course.includes("Premium") ? "PRM" : "PRO");
+      return `EA-${code}-${ts}-${rnd}`;
+    }
 
-  document.getElementById("makeOrder").onclick = () => {
-    const name = document.getElementById("name").value.trim();
-    const phone = document.getElementById("phone").value.trim();
+    function buildMessage(orderId, name, phone, course, goal, seat){
+      const seatLine = seat ? `Joy: ${seat}\n` : "";
+      return `Assalomu alaykum!\n\n` +
+             `Ro‘yxatdan o‘tdim:\n` +
+             `Order ID: ${orderId}\n` +
+             `F.I.Sh: ${name}\n` +
+             `Telefon: ${phone}\n` +
+             `Kurs: ${course}\n` +
+             seatLine +
+             `Maqsad: ${goal}\n\n` +
+             `Click invoice yuborib bering.`;
+    }
 
-    if (!name || name.length < 3) { alert("Ism familyani to‘liq kiriting."); return; }
-    if (!phone || phone.length < 7) { alert("Telefon raqamni kiriting."); return; }
-    if (kind === "offline" && !selectedSeat) { alert("Offline uchun joy tanlang."); return; }
+    // ===== Events =====
+    courseCards.addEventListener("click", (e) => {
+      const card = e.target.closest(".course");
+      if(!card) return;
+      setCourse(card.dataset.course);
+    });
 
-    const orderId = genOrderId();
-    const kursName = (kind === "offline") ? "Invertor Yo'li (offline)" :
-                     (kind === "premium") ? "Premium online kurs" :
-                     "Pro online kurs";
+    courseSelect.addEventListener("change", () => setCourse(courseSelect.value));
 
-    const seatLine = (kind === "offline")
-      ? `🪑 Joy: ${selectedSeat}\n(Eslatma: to‘lov tasdiqlangach yakuniy band qilinadi)\n`
-      : "";
+    seatTabs.forEach(t => t.addEventListener("click", () => setZone(t.dataset.zone)));
 
-    resultEl.style.display = "";
-    resultEl.textContent =
+    document.getElementById("tgSupport").addEventListener("click", (e) => {
+      e.preventDefault();
+      window.open(`https://t.me/${SUPPORT_USER}`, "_blank");
+    });
+
+    document.getElementById("makeOrder").addEventListener("click", () => {
+      const name = (document.getElementById("name").value || "").trim();
+      const phone = (document.getElementById("phone").value || "").trim();
+      const course = courseSelect.value;
+      const goal = document.getElementById("goal").value;
+
+      if(name.length < 3){ alert("Ism familyani to‘liq kiriting."); return; }
+      if(phone.length < 7){ alert("Telefon raqamni kiriting."); return; }
+
+      if(isOffline(course) && !selectedSeat){
+        alert("Offline uchun joy tanlang."); return;
+      }
+
+      const orderId = genOrderId(course);
+      lastOrderId = orderId;
+      copyBtn.disabled = false;
+
+      const msg = encodeURIComponent(buildMessage(orderId, name, phone, course, goal, isOffline(course)?selectedSeat:""));
+      const kursShort = course;
+      const seatLine = isOffline(course) ? `🪑 Joy: ${selectedSeat}\n(Eslatma: to‘lov tasdiqlangach yakuniy band qilinadi)\n` : "";
+
+      resultEl.style.display = "block";
+      resultEl.textContent =
 `✅ Buyurtma yaratildi!
 
-📌 Kurs: ${kursName}
+📌 Kurs: ${kursShort}
 🆔 Order ID: ${orderId}
 👤 F.I.Sh: ${name}
 📞 Telefon: ${phone}
 ${seatLine}
 Keyingi qadam:
-1) Operator Click invoice yuboradi.
-2) To‘lov qiling.
-3) Chek screenshot + Order ID ni supportga yuboring: ${SUPPORT}`;
-  };
+1) Supportga yozing va Order ID yuboring.
+2) Operator Click invoice yuboradi.
+3) To‘lov qiling va chekni yuboring.
 
-  elTabs.forEach(t => t.addEventListener("click", () => setKind(t.dataset.kind)));
-  elZones.forEach(t => t.addEventListener("click", () => setZone(t.dataset.zone)));
+Support: @${SUPPORT_USER}`;
 
-  renderSeats();
-</script>
+      // Telegram prefilled message
+      window.open(`https://t.me/${SUPPORT_USER}?text=${msg}`, "_blank");
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      if(!lastOrderId) return;
+      try{
+        await navigator.clipboard.writeText(lastOrderId);
+        copyBtn.textContent = "✅ Nusxalandi";
+        setTimeout(() => copyBtn.textContent = "Order ID nusxa", 1200);
+      } catch(e){
+        alert("Clipboard ruxsat bermadi. Order ID ni qo‘lda nusxa qiling: " + lastOrderId);
+      }
+    });
+
+    // ===== Init =====
+    setCourse("Invertor Yo'li offline");
+    setZone("RIGHT");
+  </script>
 </body>
 </html>
